@@ -7,6 +7,7 @@ import Testimonials from '@/components/home-page/Testimonials'
 import ServiceAreas from '@/components/home-page/ServiceAreas'
 import Contact from '@/components/home-page/Contact'
 import Rates from '@/components/home-page/Rates'
+import Faq from '@/components/home-page/Faq'
 
 const HomePage: React.FC = () => {
   return (
@@ -19,6 +20,7 @@ const HomePage: React.FC = () => {
       <ServiceAreas />
       <Contact />
       <Rates />
+      <Faq />
     </main>
   )
 }
