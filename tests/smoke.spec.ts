@@ -66,6 +66,19 @@ test.describe('Home page smoke', () => {
     await expect(rates).toContainText('Hook Up & 5 Miles')
   })
 
+  test('FAQ section is present with FAQPage structured data', async ({ page }) => {
+    const faq = page.locator('#faq')
+    await expect(faq).toBeVisible()
+    await expect(faq).toContainText('Frequently Asked Questions')
+    await expect(page.locator('script#faq-jsonld')).toHaveCount(1)
+  })
+
+  test('llms.txt is served as plain text', async ({ request }) => {
+    const response = await request.get('/llms.txt')
+    expect(response.status()).toBe(200)
+    expect(await response.text()).toContain('# Bulldogz Towing')
+  })
+
   test('Header navigation links are rendered', async ({ page }) => {
     const nav = page.locator('header nav[aria-label="Primary"]')
     await expect(nav).toBeVisible()
