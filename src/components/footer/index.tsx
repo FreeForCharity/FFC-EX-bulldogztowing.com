@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { Phone, MapPin, Clock, Facebook } from 'lucide-react'
 import { assetPath } from '@/lib/assetPath'
 import { BUSINESS } from '@/data/bulldogz/business'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 
 const QUICK_LINKS = [
   { name: 'Home', href: '/#hero' },
@@ -160,6 +161,21 @@ const Footer: React.FC = () => {
             >
               Free For Charity
             </a>
+            {manageThisSiteHref() && (
+              <>
+                {' | '}
+                {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+                <a
+                  href={manageThisSiteHref() ?? undefined}
+                  rel="noopener"
+                  className="text-bulldog-red-light hover:underline"
+                >
+                  {MANAGE_THIS_SITE_TEXT}
+                </a>
+              </>
+            )}
             .
           </p>
         </div>
